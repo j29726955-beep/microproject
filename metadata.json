@@ -1,0 +1,6 @@
+{
+  "name": "Sentinel Track",
+  "description": "A real-time asset tracking dashboard featuring live map integration, movement history, and hardware-style telemetry indicators.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}

@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "Asset": {
+      "title": "Asset",
+      "description": "A tracked asset with live coordinates and movement history.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "status": { "type": "string", "enum": ["Online", "Offline"] },
+        "coordinate": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          },
+          "required": ["lat", "lng"]
+        },
+        "speed": { "type": "number" },
+        "heading": { "type": "number" },
+        "lastUpdated": { "type": "string" },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "lat": { "type": "number" },
+              "lng": { "type": "number" }
+            }
+          }
+        }
+      },
+      "required": ["id", "name", "status", "coordinate", "lastUpdated"]
+    }
+  },
+  "firestore": {
+    "/assets/{assetId}": {
+      "schema": "Asset",
+      "description": "Collection of tracked assets."
+    }
+  }
+}
